@@ -1,92 +1,126 @@
-# Obsidian Sample Plugin
+# Obsidian HTML Renderer Plugin
 
-This is a sample plugin for Obsidian (https://obsidian.md).
+**Obsidian HTML Renderer** is a plugin for Obsidian that allows you to easily and safely render interactive HTML code (along with CSS styles and JavaScript elements) directly inside your notes.
 
-This project uses TypeScript to provide type checking and documentation.
-The repo depends on the latest plugin API (obsidian.d.ts) in TypeScript Definition format, which contains TSDoc comments describing what it does.
+---
 
-This sample plugin demonstrates some of the basic functionality the plugin API can do.
+## 🎯 Why this plugin?
 
-- Adds a ribbon icon, which shows a Notice when clicked.
-- Adds a command "Open modal (simple)" which opens a Modal.
-- Adds a plugin setting tab to the settings page.
-- Registers a global click event and outputs a Notice on click.
-- Registers a global interval which logs 'setInterval' to the console.
+When taking notes in Obsidian, you often need more than static images or basic Markdown formatting — you need **full-fledged interactive elements**: interactive architecture diagrams (such as Kubernetes cluster layouts, microservice maps), custom widgets, calculators, or interactive documentation.
 
-## First time developing plugins?
+This plugin was built to solve this exact problem: it allows you to embed and run HTML/CSS/JS code inside your note, completely isolated from Obsidian's main user interface.
 
-Quick starting guide for new plugin devs:
+![Interactive Kubernetes Documentation](assets/image.png)
 
-- Check if [someone already developed a plugin for what you want](https://obsidian.md/plugins)! There might be an existing plugin similar enough that you can partner up with.
-- Make a copy of this repo as a template with the "Use this template" button (login to GitHub if you don't see it).
-- Clone your repo to a local development folder. For convenience, you can place this folder in your `.obsidian/plugins/your-plugin-name` folder.
-- Install NodeJS, then run `npm i` in the command line under your repo folder.
-- Run `npm run dev` to compile your plugin from `src/main.ts` to `main.js`.
-- Make changes to `src/main.ts` (or create new `.ts` files). Those changes should be automatically compiled into `main.js`.
-- Reload Obsidian to load the new version of your plugin.
-- Enable plugin in settings window.
-- For updates to the Obsidian API run `npm update` in the command line under your repo folder.
+---
 
-## Releasing new releases
+## 🚀 Features
 
-- Update your `manifest.json` with your new version number, such as `1.0.1`, and the minimum Obsidian version required for your latest release.
-- Update your `versions.json` file with `"new-plugin-version": "minimum-obsidian-version"` so older versions of Obsidian can download an older version of your plugin that's compatible.
-- Create new GitHub release using your new version number as the "Tag version". Use the exact version number, don't include a prefix `v`. See here for an example: https://github.com/obsidianmd/obsidian-sample-plugin/releases
-- Upload the files `manifest.json`, `main.js`, `styles.css` as binary attachments. Note: The manifest.json file must be in two places, first the root path of your repository and also in the release.
-- Publish the release.
+- ⚡ **Inline HTML Rendering**: Insert HTML/CSS/JS code directly into a ```html-renderer block.
+- 📁 **Load Vault HTML Files**: Embed HTML files directly from your Vault using `file: "path/to/schema.html"`.
+- 🔒 **Isolated Sandbox (iFrame)**: Code executes in an isolated `<iframe>` context, ensuring external scripts and CSS styles do not leak into or affect Obsidian's UI.
+- 📐 **Smart Auto Height**: Automatically adjusts container height based on content size without infinite expansion loops or unnecessary scrollbars.
+- 🔄 **Quick Refresh**: A **Reload** button in the header of each block to instantly re-execute scripts.
+- 🎨 **Obsidian Theme Matching**: Automatically inherits default font family and background color from your active Obsidian theme.
+- ⚙️ **Configurable Security**: Toggle JavaScript execution, forms, popups, and modal dialogs in the plugin settings.
 
-> You can simplify the version bump process by running `npm version patch`, `npm version minor` or `npm version major` after updating `minAppVersion` manually in `manifest.json`.
-> The command will bump version in `manifest.json` and `package.json`, and add the entry for the new version to `versions.json`
+---
 
-## Adding your plugin to the community plugin list
+## 📖 Usage
 
-- Check the [plugin guidelines](https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines).
-- Publish an initial version.
-- Make sure you have a `README.md` file in the root of your repo.
-- Make a pull request at https://github.com/obsidianmd/obsidian-releases to add your plugin.
+### 1. Inline HTML / CSS / JS
 
-## How to use
+Create a code block with `html-renderer` and insert your code:
 
-- Clone this repo.
-- Make sure your NodeJS is at least v18 (`node --version`).
-- `npm i` to install dependencies.
-- `npm run dev` to start compilation in watch mode.
+````markdown
+```html-renderer
+<style>
+  .k8s-node {
+    background: #1e1e2e;
+    color: #cdd6f4;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid #89b4fa;
+    font-family: sans-serif;
+  }
+  .btn {
+    background: #89b4fa;
+    color: #11111b;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+</style>
 
-## Manually installing the plugin
+<div class="k8s-node">
+  <h3>Control Plane (Master Node)</h3>
+  <p id="status">Status: etcd Quorum (OK)</p>
+  <button class="btn" id="checkBtn">Check Node</button>
+</div>
 
-- Copy over `main.js`, `styles.css`, `manifest.json` to your vault `VaultFolder/.obsidian/plugins/your-plugin-id/`.
+<script>
+  document.getElementById('checkBtn').addEventListener('click', () => {
+    document.getElementById('status').textContent = 'Status: All 3 Master Nodes are active!';
+  });
+</script>
+```
+````
 
-## Improve code quality with eslint
+### 2. Loading HTML Files from Vault
 
-- [ESLint](https://eslint.org/) is a tool that analyzes your code to quickly find problems. You can run ESLint against your plugin to find common bugs and ways to improve your code.
-- This project already has eslint preconfigured, you can invoke a check by running`npm run lint`
-- Together with a custom eslint [plugin](https://github.com/obsidianmd/eslint-plugin) for Obsidan specific code guidelines.
-- A GitHub action is preconfigured to automatically lint every commit on all branches.
+If you have an HTML file with an interactive diagram (such as Kubernetes documentation) stored inside your Obsidian Vault:
 
-## Funding URL
+````markdown
+```html-renderer
+file: "diagrams/k8s-architecture.html"
+```
+````
 
-You can include funding URLs where people who use your plugin can financially support it.
+---
 
-The simple way is to set the `fundingUrl` field to your link in your `manifest.json` file:
+## ⚙️ Plugin Settings
 
-```json
-{
-	"fundingUrl": "https://buymeacoffee.com"
-}
+Under **Settings → HTML Renderer**, you can configure:
+
+- **Auto adjust height**: Automatically resize the container to fit content.
+- **Default iframe height (px)**: Base height for the render container (default: `300px`).
+- **Inherit Obsidian theme background**: Inject default font and background colors matching your Obsidian theme.
+- **Sandbox security**:
+  - `Allow JavaScript execution`: Enable `<script>` execution.
+  - `Allow forms`: Permit form submissions.
+  - `Allow popups`: Allow popups generated by JavaScript.
+  - `Allow modals`: Permit `alert`, `confirm`, and `prompt` dialogs.
+
+---
+
+## 🛠️ Installation
+
+### Manual Installation:
+1. Download `main.js`, `styles.css`, and `manifest.json` from the latest release.
+2. Copy them into your vault folder: `<Vault>/.obsidian/plugins/html-renderer/`.
+3. Reload Obsidian and enable **HTML Renderer** under **Settings → Community plugins**.
+
+---
+
+## 🏗️ Development & Building
+
+```bash
+# Install dependencies
+pnpm install
+
+# Watch mode for development
+pnpm run dev
+
+# Production build
+pnpm run build
+
+# Lint code
+pnpm run lint
 ```
 
-If you have multiple URLs, you can also do:
+---
 
-```json
-{
-	"fundingUrl": {
-		"Buy Me a Coffee": "https://buymeacoffee.com",
-		"GitHub Sponsor": "https://github.com/sponsors",
-		"Patreon": "https://www.patreon.com/"
-	}
-}
-```
+## 📄 License
 
-## API Documentation
-
-See https://docs.obsidian.md
+MIT
