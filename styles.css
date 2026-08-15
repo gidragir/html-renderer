@@ -1,8 +1,47 @@
-/*
+.html-renderer-container {
+	position: relative;
+	width: 100%;
+	margin: 8px 0;
+	border-radius: 6px;
+	overflow: hidden;
+	border: 1px solid var(--background-modifier-border);
+}
 
-This CSS file will be included with your plugin, and
-available in the app when your plugin is enabled.
+.html-renderer-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 4px 10px;
+	background-color: var(--background-secondary);
+	font-size: 12px;
+	color: var(--text-muted);
+	border-bottom: 1px solid var(--background-modifier-border);
+}
 
-If your plugin does not need CSS, delete this file.
+.html-renderer-title {
+	font-weight: 500;
+}
 
-*/
+.html-renderer-reload-btn {
+	padding: 2px 8px;
+	font-size: 11px;
+	border-radius: 4px;
+	cursor: pointer;
+	border: 1px solid var(--background-modifier-border);
+	background-color: var(--interactive-normal);
+	color: var(--text-normal);
+}
+
+.html-renderer-iframe {
+	width: 100%;
+	border: none;
+	display: block;
+}
+
+.html-renderer-error {
+	color: var(--text-error);
+	background-color: var(--background-modifier-error);
+	padding: 8px 12px;
+	border-radius: 4px;
+	font-size: 13px;
+}
